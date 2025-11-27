@@ -22,6 +22,8 @@
 # Example:
 #   Call:    first_element([1, 2, 3])
 #   Returns: 1
+def first_element(list1):
+    return list1[0]
 
 
 
@@ -31,7 +33,8 @@
 # Example:
 #   Call:    second_element([1, 2, 3])
 #   Returns: 2
-
+def second_element(list1):
+    return list1[1]
 
 
 # Method name: last_element
@@ -40,7 +43,8 @@
 # Example:
 #   Call:    last_element([1, 2, 3])
 #   Returns: 3
-
+def last_element(list1):
+    return list1[-1]
 
 
 # Method name: first_two_elements
@@ -49,7 +53,8 @@
 # Example:
 #   Call:    first_two_elements([1, 2, 3])
 #   Returns: [1, 2]
-
+def first_two_elements(list1):
+    return list1[:2]
 
 
 # Method name: first_three_elements
@@ -58,7 +63,8 @@
 # Example:
 #   Call:    first_three_elements([1, 2, 3, 4])
 #   Returns: [1, 2, 3]
-
+def first_three_elements(list1):
+    return list1[:3]
 
 
 # Method name: total
@@ -67,7 +73,11 @@
 # Example:
 #   Call:    total([1, 2, 3])
 #   Returns: 6
-
+def total(list1):
+    total = 0
+    for num in range(len(list1)):
+        total = total + list1[num]
+    return total
 
 
 # Method name: lowest_number
@@ -76,7 +86,13 @@
 # Example:
 #   Call:    lowest_number([4, 2, 6])
 #   Returns: 2
-
+def lowest_number(list1):
+    lowest = list1[0]
+    for num in range(1,len(list1)):
+        if list1[num] < lowest:
+            lowest = list1[num]
+    return lowest
+    
 
 
 # Method name: highest_number
@@ -85,7 +101,12 @@
 # Example:
 #   Call:    highest_number([4, 6, 2])
 #   Returns: 6
-
+def highest_number(list1):
+    highest = list1[0]
+    for num in range(1,len(list1)):
+        if list1[num] > highest:
+            highest = list1[num]
+    return highest
 
 
 # Method name: the_beatles
@@ -94,7 +115,9 @@
 # Example:
 #   Call:    the_beatles()
 #   Returns: ['john', 'paul', 'george', 'ringo']
-
+def the_beatles():
+    list1 = ['john', 'paul', 'george', 'ringo']
+    return list1
 
 
 # Method name: i_joined_the_beatles
@@ -103,7 +126,10 @@
 # Example:
 #   Call:    i_joined_the_beatles('yoko')
 #   Returns: ['john', 'paul', 'george', 'ringo', 'yoko']
-
+def i_joined_the_beatles(name):
+    list1 = ['john', 'paul', 'george', 'ringo']
+    list1.append(name)
+    return list1
 
 
 # Method name: we_joined_the_beatles
@@ -112,7 +138,11 @@
 # Example:
 #   Call:    we_joined_the_beatles(['yoko', 'stuart'])
 #   Returns: ['john', 'paul', 'george', 'ringo', 'yoko', 'stuart']
-
+def we_joined_the_beatles(nameList):
+    list1 = ['john', 'paul', 'george', 'ringo']
+    for name in range(len(nameList)):
+        list1.append(nameList[name])
+    return list1
 
 
 # Method name: remove_nones_from_list
@@ -121,7 +151,12 @@
 # Example:
 #   Call:    remove_nones_from_list([1, None, 2, None, 3])
 #   Returns: [1, 2, 3]
-
+def remove_nones_from_list(list1):
+    newList = []
+    for i in range(len(list1)):
+        if list1[i] != None:
+            newList.append(list1[i])
+    return newList
 
 
 # Method name: double_list
@@ -130,6 +165,11 @@
 # Example:
 #   Call:    double_list([1, 2, 3])
 #   Returns: [1, 2, 3, 1, 2, 3]
+def double_list(list1):
+    for i in range(len(list1)):
+        list1.append(list1[i])
+    return list1
+
 
 
 
@@ -139,7 +179,12 @@
 # Example:
 #   Call:    unique_elements([1, 2, 1, 3, 2, 3])
 #   Returns: [1, 2, 3]
-
+def unique_elements(list1):
+    newList = []
+    for i in range(len(list1)):
+        if list1[i] not in newList:
+            newList.append(list1[i])
+    return newList
 
 
 # Method name: add_to_list
@@ -148,7 +193,9 @@
 # Example:
 #   Call:    add_to_list(["a", "b", "c"], "d")
 #   Returns: ["a", "b", "c", "d"]
-
+def add_to_list(list1, element1):
+    list1.append(element1)
+    return list1
 
 
 # == DICTIONARY EXERCISES ==
@@ -160,7 +207,10 @@
 # Example:
 #   Call:    new_band_member({"bass": "flea"})
 #   Returns: {"vocalist": "miss piggy", "lead_guitar": "scooter", "bass": "flea"}
-
+def new_band_member(dict1):
+    dict2 = {"vocalist": "miss piggy", "lead_guitar": "scooter"}
+    dict1 = dict1 | dict2
+    return dict1
 
 
 # Method name: all_values
@@ -169,7 +219,8 @@
 # Example:
 #   Call:    all_values({"a": 1, "b": 2, "c": 3})
 #   Returns: [1, 2, 3]
-
+def all_values (dict1):
+    return dict1.values()
 
 
 # Method name: all_keys
@@ -178,7 +229,8 @@
 # Example:
 #   Call:    all_keys({"a": 1, "b": 2, "c": 3})
 #   Returns: ["a", "b", "c"]
-
+def all_keys (dict1):
+    return dict1.keys()
 
 
 # Method name: remove_nones_from_dictionary
@@ -187,7 +239,8 @@
 # Example:
 #   Call:    remove_nones_from_dictionary({"a": 1, "b": None, "c": 3})
 #   Returns: {"a": 1, "c": 3}
-
+def remove_nones_from_dictionary (dict1):
+    return {key: value for key, value in dict1.items() if value is not None}
 
 
 
@@ -197,4 +250,9 @@
 # Example:
 #   Call:    touch_in('Aldgate East', '2022/01/30 17:12')
 #   Returns: {'entrypoint': 'Aldgate East', 'time': '2022/01/30 17:12'}
-
+def touch_in(string1, string2):
+    dict1 = {
+        "entrypoint" : f"{string1}",
+        "time" : f"{string2}"
+    }
+    return dict1
